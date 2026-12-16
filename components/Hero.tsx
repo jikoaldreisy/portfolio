@@ -36,7 +36,7 @@ export default function Hero() {
         </ul>
 
         <div className={s.cta}>
-          <a className={`btn btnSolid ${s.ctaBtn}`} href="#work">
+          <a className={`btn btnSolid ${s.ctaBtn}`} href="#embedded">
             Inspect the work
             <Icon name="arrow" size={14} strokeWidth={2.5} />
           </a>

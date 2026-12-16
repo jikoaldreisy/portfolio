@@ -76,10 +76,12 @@ shows the right glyph on first paint, before hydration. A small inline script in
 - **Hero** — headline, four real metric tiles, and the **signal path**: four
   stages from the real-time loop out to the screen. Click a stage to see what
   crosses it; the DEVICE/APP toggle dims the half you are not asking about.
-- **Work** — filterable matrix. Each card opens an inspector with the problem,
-  what you did, the hard part, the result, and how it flowed. A project with a
-  live deployment (`link` in `resume.ts`) also gets an **Open the live app**
-  button.
+- **Embedded systems** and **Web applications** — two sections rather than one
+  filtered grid, matching the device-to-screen argument the hero makes. Each
+  project carries `group: "device" | "app"` in `resume.ts`, which is what sorts
+  it into a section. Cards open an inspector with the problem, what you did,
+  the hard part, the result, and how it flowed; add a `shots` array to show
+  screenshots there (see `public/work/README.md`).
 - **Layer explorer** — L1 board bring-up through L5 application layer. Arrow
   keys move through it.
 - **Console** — a working terminal (`help`, `whoami`, `work`, `stack`, `path`,

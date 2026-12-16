@@ -86,8 +86,12 @@ export const signalPath: SignalNode[] = [
   },
 ];
 
+export type ProjectGroup = "device" | "app";
+
 export type Project = {
   id: string;
+  /** Which half of the system: on the device, or on the screen. */
+  group: ProjectGroup;
   category: "EMBEDDED" | "TOOLING" | "FULL-STACK";
   accent: Accent;
   status: string;
@@ -108,6 +112,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "ota",
+    group: "device",
     category: "EMBEDDED",
     accent: "green",
     status: "IN PRODUCTION",
@@ -143,6 +148,7 @@ export const projects: Project[] = [
   },
   {
     id: "ipc",
+    group: "device",
     category: "EMBEDDED",
     accent: "green",
     status: "IN PRODUCTION",
@@ -175,6 +181,7 @@ export const projects: Project[] = [
   },
   {
     id: "builds",
+    group: "device",
     category: "TOOLING",
     accent: "amber",
     status: "TEAM-WIDE",
@@ -206,6 +213,7 @@ export const projects: Project[] = [
   },
   {
     id: "ims",
+    group: "app",
     category: "FULL-STACK",
     accent: "cyan",
     status: "LIVE",
@@ -243,8 +251,6 @@ export const projects: Project[] = [
     shots: [],
   },
 ];
-
-export const categories = ["ALL", "EMBEDDED", "TOOLING", "FULL-STACK"] as const;
 
 export type Layer = {
   id: number;
@@ -428,7 +434,8 @@ export const education = {
 
 export const sections = [
   { id: "overview", label: "OVERVIEW" },
-  { id: "work", label: "WORK" },
+  { id: "embedded", label: "EMBEDDED" },
+  { id: "web", label: "WEB" },
   { id: "stack", label: "STACK" },
   { id: "console", label: "CONSOLE" },
 ] as const;

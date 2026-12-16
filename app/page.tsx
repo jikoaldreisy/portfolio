@@ -14,14 +14,30 @@ export default function Home() {
       <main id="main">
         <div className={`wrap ${s.stack}`} id="top">
           <Hero />
-          <Work />
+          <Work
+            id="embedded"
+            group="device"
+            eyebrow="// 01. ON THE DEVICE"
+            accent="var(--green)"
+            title="Embedded systems"
+            lede="Firmware for industrial hardware: getting processors to agree, shipping updates to units already in the field, and making the builds behind them reproducible."
+          />
+
+          <Work
+            id="web"
+            group="app"
+            eyebrow="// 02. ON THE SCREEN"
+            accent="var(--cyan)"
+            title="Web applications"
+            lede="The other end of the same system. Full-stack work built end to end and handed over."
+          />
           <LayerExplorer />
 
           <section id="console" aria-labelledby="console-h">
             <div className="secHead">
               <div>
                 <div className="eyebrow" style={{ color: "var(--amber)" }}>
-                  // 03. SERIAL_INTERFACE
+                  // 04. SERIAL_INTERFACE
                 </div>
                 <h2 id="console-h" className="secTitle">
                   Get in touch

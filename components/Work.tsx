@@ -1,52 +1,52 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { categories, projects, type Project } from "@/content/resume";
+import { projects, type Project, type ProjectGroup } from "@/content/resume";
 import Icon from "./Icon";
 import s from "./Work.module.css";
 
-type Category = (typeof categories)[number];
+type Props = {
+  id: string;
+  group: ProjectGroup;
+  eyebrow: string;
+  accent: string;
+  title: string;
+  lede: string;
+};
 
-export default function Work() {
-  const [cat, setCat] = useState<Category>("ALL");
+/**
+ * One section per half of the system. Splitting device work from app work
+ * reads better than one filtered grid: it matches the argument the hero makes,
+ * and it stops the web work looking like an afterthought among the firmware.
+ */
+export default function Work({
+  id,
+  group,
+  eyebrow,
+  accent,
+  title,
+  lede,
+}: Props) {
   const [openId, setOpenId] = useState<string | null>(null);
 
-  const list =
-    cat === "ALL" ? projects : projects.filter((p) => p.category === cat);
-  const open = projects.find((p) => p.id === openId) ?? null;
-
-  const count = (c: Category) =>
-    c === "ALL"
-      ? projects.length
-      : projects.filter((p) => p.category === c).length;
+  const list = projects.filter((p) => p.group === group);
+  const open = list.find((p) => p.id === openId) ?? null;
 
   return (
-    <section id="work" aria-labelledby="work-h">
+    <section id={id} aria-labelledby={`${id}-h`}>
       <div className="secHead">
         <div>
-          <div className="eyebrow" style={{ color: "var(--green)" }}>
-            // 01. DELIVERED_SYSTEMS
+          <div className="eyebrow" style={{ color: accent }}>
+            {eyebrow}
           </div>
-          <h2 id="work-h" className="secTitle">
-            What I actually built
+          <h2 id={`${id}-h`} className="secTitle">
+            {title}
           </h2>
-        </div>
-
-        <div className={s.filters} role="group" aria-label="Filter projects">
-          {categories.map((c) => (
-            <button
-              key={c}
-              type="button"
-              aria-pressed={cat === c}
-              onClick={() => setCat(c)}
-            >
-              {c} [{String(count(c)).padStart(2, "0")}]
-            </button>
-          ))}
+          <p className={s.lede}>{lede}</p>
         </div>
       </div>
 
-      <ul className={s.grid}>
+      <ul className={s.grid} data-count={list.length}>
         {list.map((p) => (
           <li key={p.id}>
             <ProjectCard project={p} onOpen={() => setOpenId(p.id)} />

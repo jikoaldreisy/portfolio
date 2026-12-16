@@ -36,7 +36,7 @@ export default function LayerExplorer() {
       <div className="secHead">
         <div>
           <div className="eyebrow" style={{ color: "var(--cyan)" }}>
-            // 02. SYSTEM_TOPOLOGY
+            // 03. SYSTEM_TOPOLOGY
           </div>
           <h2 id="stack-h" className="secTitle">
             Layer explorer
