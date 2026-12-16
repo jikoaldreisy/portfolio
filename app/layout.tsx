@@ -22,11 +22,16 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+const SITE_URL = "https://portfolio-mu-brown-3ez95iwrqd.vercel.app";
+
 const description =
   "Embedded software engineer and team leader in Manila. Firmware for industrial devices, over-the-air updates, inter-processor communication, and the networking underneath.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://jikoaldreisy.com"),
+  /* The live origin. Open Graph and Twitter cards resolve their absolute
+     URLs against this, so it has to match where the site is served.
+     Change it here if a custom domain is added later. */
+  metadataBase: new URL(SITE_URL),
   title: {
     default: `${profile.name} — ${profile.role}`,
     template: `%s — ${profile.name}`,
@@ -76,7 +81,7 @@ const personSchema = {
   jobTitle: "Embedded Team Leader",
   email: `mailto:${profile.email}`,
   telephone: profile.phone,
-  url: "https://jikoaldreisy.com",
+  url: SITE_URL,
   sameAs: [`https://${profile.linkedin}`, `https://${profile.github}`],
   address: {
     "@type": "PostalAddress",
