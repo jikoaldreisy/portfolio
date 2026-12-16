@@ -80,7 +80,6 @@ const personSchema = {
   name: profile.name,
   jobTitle: "Embedded Team Leader",
   email: `mailto:${profile.email}`,
-  telephone: profile.phone,
   url: SITE_URL,
   sameAs: [`https://${profile.linkedin}`, `https://${profile.github}`],
   address: {

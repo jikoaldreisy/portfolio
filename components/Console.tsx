@@ -96,7 +96,6 @@ export default function Console() {
         case "contact":
           push([
             { text: `email    ${profile.email}`, tone: "ok" },
-            { text: `phone    ${profile.phone}` },
             { text: `linkedin ${profile.linkedin}` },
             { text: `github   ${profile.github}` },
           ]);
@@ -193,9 +192,6 @@ export function DirectLine() {
       <CopyEmail />
 
       <ul className={s.links}>
-        <li>
-          <a href={`tel:${profile.phoneHref}`}>{profile.phone}</a>
-        </li>
         <li>
           <a
             href={`https://${profile.linkedin}`}

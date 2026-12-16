@@ -185,17 +185,30 @@ function Inspector({
           <p className={s.inspSummary}>{p.summary}</p>
           <p className={s.inspContext}>{p.context.join(", ")}</p>
 
-          {p.link && (
-            <a
-              className={`btn btnSolid ${s.visit}`}
-              href={p.link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open the live app
-              <Icon name="arrow" size={14} strokeWidth={2.4} />
-            </a>
+          {p.shots && p.shots.length > 0 && (
+            <ul className={s.shots}>
+              {p.shots.map((shot) => (
+                <li key={shot.src}>
+                  <figure className={s.shot}>
+                    {/* Plain img: the build is a static export with image
+                        optimisation off, so next/image would add nothing. */}
+                    <img
+                      src={shot.src}
+                      alt={shot.alt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    {shot.caption && (
+                      <figcaption className={s.shotCaption}>
+                        {shot.caption}
+                      </figcaption>
+                    )}
+                  </figure>
+                </li>
+              ))}
+            </ul>
           )}
+
         </header>
 
         {/* The payoff, carried by one accent rule instead of a row of boxes. */}

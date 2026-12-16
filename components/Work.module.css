@@ -258,8 +258,34 @@
   margin-top: var(--s-3);
 }
 
-.visit {
+/* --- Screenshots -------------------------------------------------------- */
+
+.shots {
+  display: grid;
+  gap: var(--s-3);
   margin-top: var(--s-4);
+}
+
+.shot {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  overflow: hidden;
+  background: var(--obsidian);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shotCaption {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  color: var(--dim);
+  padding: 0.5rem 0.7rem;
+  border-top: 1px solid var(--line);
 }
 
 /* --- Results: one accent rule, no boxes --------------------------------- */

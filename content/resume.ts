@@ -15,8 +15,6 @@ export const profile = {
   role: "Embedded software engineer and team leader",
   location: "Manila, Philippines",
   email: "jikoaldreisy@gmail.com",
-  phone: "+63 995 408 6048",
-  phoneHref: "+639954086048",
   linkedin: "linkedin.com/in/jikoaldreisy",
   github: "github.com/jikoaldreisy",
   resume: "/Jiko-Aldrei-Sy-Resume.pdf",
@@ -103,8 +101,8 @@ export type Project = {
   hard: string;
   result: string[];
   flow: string[];
-  /** Live deployment, when there is one the public can actually open. */
-  link?: { href: string; label: string };
+  /** Screenshots of the finished thing. Shown in the inspector. */
+  shots?: { src: string; alt: string; caption?: string }[];
 };
 
 export const projects: Project[] = [
@@ -240,10 +238,9 @@ export const projects: Project[] = [
       "An interface the shop staff can actually use",
       "Deployed so it keeps running without me",
     ],
-    link: {
-      href: "https://autosyncventures.onrender.com/",
-      label: "autosyncventures.onrender.com",
-    },
+    /* Drop screenshots into public/work/ and list them here. Keep the alt
+       text descriptive — it is what a screen reader gets instead. */
+    shots: [],
   },
 ];
 
