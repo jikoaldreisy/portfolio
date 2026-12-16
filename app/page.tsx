@@ -20,7 +20,7 @@ export default function Home() {
             eyebrow="// 01. ON THE DEVICE"
             accent="var(--green)"
             title="Embedded systems"
-            lede="Firmware for industrial hardware: getting processors to agree, shipping updates to units already in the field, and making the builds behind them reproducible."
+            lede="Industrial systems, device side. One of these spans both ends — the web application that manages updates and the firmware that receives them."
           />
 
           <Work

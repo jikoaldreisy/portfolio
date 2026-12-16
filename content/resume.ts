@@ -92,7 +92,7 @@ export type Project = {
   id: string;
   /** Which half of the system: on the device, or on the screen. */
   group: ProjectGroup;
-  category: "EMBEDDED" | "TOOLING" | "FULL-STACK";
+  category: "EMBEDDED" | "TOOLING" | "FULL-STACK" | "FULL SYSTEM";
   accent: Accent;
   status: string;
   title: string;
@@ -113,14 +113,21 @@ export const projects: Project[] = [
   {
     id: "ota",
     group: "device",
-    category: "EMBEDDED",
+    category: "FULL SYSTEM",
     accent: "green",
     status: "IN PRODUCTION",
     title: "Updates without the drive",
     summary:
-      "Shipping firmware to devices that were already installed somewhere far away.",
-    context: ["Multi-processor device", "Embedded Linux", "Field-installed units"],
-    stack: ["C/C++", "Embedded Linux", "OTA platform", "Bash"],
+      "An over-the-air update system, both ends: the web application that manages releases, and the embedded side that applies them.",
+    context: ["Web app and firmware", "Multi-processor device", "Field-installed units"],
+    stack: [
+      "C/C++",
+      "Embedded Linux",
+      "React",
+      "Java",
+      "Spring Boot",
+      "Bash",
+    ],
     metrics: [
       { value: "100%", label: "remote" },
       { value: "70-80%", label: "less on-site" },
@@ -128,7 +135,9 @@ export const projects: Project[] = [
     problem:
       "Every device held several separate processors, each with its own firmware. Updating any of them meant physically sending an engineer to wherever the device was installed. That capped how often anything could be fixed or improved.",
     did: [
-      "Integrated an over-the-air platform so every processor could be updated remotely.",
+      "Worked across the whole system: the web application that manages updates, and the embedded applications that receive them.",
+      "Built the web side with React on the front and Java and Spring Boot behind it.",
+      "Integrated an over-the-air platform into the device so every processor could be updated remotely.",
       "Handled delivery to three to four targets inside a single unit, each reached by a different route on the board.",
       "Kept maintaining it afterwards, which is most of the real work in an update system.",
     ],
@@ -139,7 +148,7 @@ export const projects: Project[] = [
       "On-site work cut by roughly 70-80%",
     ],
     flow: [
-      "Build server signs and publishes the image",
+      "Release is published from the web application",
       "Device checks in and pulls the package",
       "Update client verifies before touching anything",
       "Each processor flashed in a safe order",
@@ -219,7 +228,7 @@ export const projects: Project[] = [
     status: "LIVE",
     title: "Inventory for a car parts shop",
     summary:
-      "A full-stack inventory management system, built end to end for a parts retailer.",
+      "A full-stack inventory management system for a parts retailer. Purely a web application, built end to end.",
     context: ["Car parts retail", "Freelance client", "Hand-off expected"],
     stack: ["React", "Next.js", "NestJS", "PostgreSQL", "TypeScript"],
     metrics: [
@@ -355,10 +364,11 @@ export const layers: Layer[] = [
     sub: "The end people actually look at",
     title: "APIs, databases and interfaces",
     description:
-      "The opposite end of the same system. Freelance full-stack work, built to be handed over rather than babysat.",
+      "The opposite end of the same system: the web services and interfaces that sit on top of the devices, plus freelance full-stack work built to be handed over rather than babysat.",
     tools: [
       "TypeScript and JavaScript",
       "React and Next.js",
+      "Java and Spring Boot",
       "NestJS and Node.js",
       "PostgreSQL, MySQL, MariaDB",
       "REST API design",
