@@ -1,0 +1,130 @@
+.hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: var(--s-6) 2.5rem;
+  align-items: center;
+}
+
+.intro {
+  min-width: 0;
+}
+
+.badge {
+  color: var(--cyan);
+  border-color: color-mix(in srgb, var(--cyan) 35%, transparent);
+  line-height: 1.45;
+}
+
+.title {
+  font-size: var(--t-hero);
+  margin: var(--s-4) 0;
+  /* Break rather than widen the column on narrow screens. */
+  overflow-wrap: break-word;
+}
+
+.green {
+  color: var(--green);
+}
+
+.cyan {
+  color: var(--cyan);
+}
+
+.lede {
+  color: var(--muted);
+  max-width: 54ch;
+  font-size: 1.02rem;
+}
+
+/* --- Metrics ------------------------------------------------------------ */
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin: var(--s-5) 0;
+}
+
+.metric {
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 0.7rem 0.75rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.metricValue {
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.metricUnit {
+  font-style: normal;
+  font-size: 0.78rem;
+}
+
+.metricUnit[data-accent="green"] {
+  color: var(--green);
+}
+
+.metricUnit[data-accent="amber"] {
+  color: var(--amber);
+}
+
+.metricUnit[data-accent="cyan"] {
+  color: var(--cyan);
+}
+
+.metricLabel {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  color: var(--dim);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* --- CTA ---------------------------------------------------------------- */
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.ctaBtn {
+  font-size: var(--t-base);
+  padding: 0.7rem 1.1rem;
+  border-radius: 11px;
+}
+
+.prompt {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.figure {
+  min-width: 0;
+}
+
+@media (max-width: 1040px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 880px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .ctaBtn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

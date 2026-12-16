@@ -1,0 +1,43 @@
+.toggle {
+  padding-inline: 0.55rem;
+}
+
+/*
+ * Icon visibility is driven by CSS, not React state, so the button shows the
+ * right glyph on the very first paint — before hydration, and for the reader
+ * who has made no explicit choice and is being served by the media query.
+ * Dark theme is showing, so offer the sun; light theme offers the moon.
+ */
+.sun {
+  display: inline-flex;
+}
+
+.moon {
+  display: none;
+}
+
+@media (prefers-color-scheme: light) {
+  :global(:root:not([data-theme="dark"])) .sun {
+    display: none;
+  }
+
+  :global(:root:not([data-theme="dark"])) .moon {
+    display: inline-flex;
+  }
+}
+
+:global(:root[data-theme="light"]) .sun {
+  display: none;
+}
+
+:global(:root[data-theme="light"]) .moon {
+  display: inline-flex;
+}
+
+:global(:root[data-theme="dark"]) .sun {
+  display: inline-flex;
+}
+
+:global(:root[data-theme="dark"]) .moon {
+  display: none;
+}

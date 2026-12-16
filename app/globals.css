@@ -1,0 +1,403 @@
+/* ===========================================================================
+   JAS-01 — design tokens
+
+   The site is an engineering console: obsidian ground, PCB grid, and three
+   signal colours that carry meaning rather than decoration.
+     --green   device side, healthy state, primary accent
+     --amber   the seam between things, tooling
+     --cyan    the application layer, the screen end
+
+   Components read tokens only, so a palette change repaints the whole site
+   without a single component knowing about it.
+   =========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Themes
+
+   Dark is the design's native state, so it lives in bare :root. Light is a
+   separately tuned palette, not an inversion: the dark accents (#10b981,
+   #06b6d4, #f59e0b) sit at 2:1 on white, so each one darkens to a 4.5:1+
+   counterpart rather than carrying over.
+
+   Three reader states are covered:
+     - explicit choice      -> data-theme="light" | "dark" on <html>
+     - no choice, OS light  -> the media query below
+     - no choice, OS dark   -> bare :root
+   --------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: dark;
+
+  --obsidian: #0a0d12;
+  --slate-900: #0f141c;
+  --panel: #131923;
+  --panel-2: #182030;
+  --line: #1e293b;
+  --line-soft: #172032;
+  --line-strong: #334155;
+
+  --text: #e2e8f0;
+  --muted: #93a1b5;
+  --dim: #64748b;
+
+  --green: #10b981;
+  --amber: #f59e0b;
+  --cyan: #06b6d4;
+  --rose: #fb7185;
+
+  --grid-dot: rgba(16, 185, 129, 0.13);
+  --grid-line: rgba(30, 41, 59, 0.3);
+
+  --font-ui: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+
+  --t-2xs: 0.62rem;
+  --t-xs: 0.68rem;
+  --t-sm: 0.78rem;
+  --t-base: 0.94rem;
+  --t-md: 1.05rem;
+  --t-lg: 1.3rem;
+  --t-xl: clamp(1.5rem, 3.2vw, 2.1rem);
+  --t-hero: clamp(2.1rem, 5.2vw, 3.5rem);
+
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+
+  --page-max: 1180px;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --radius: 14px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/*
+ * The light palette is written twice on purpose. One copy answers the OS
+ * preference for readers who have not chosen, the other answers the toggle.
+ * CSS cannot share one declaration block between a media query and a plain
+ * selector, so KEEP THESE TWO BLOCKS IN SYNC.
+ */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+
+    --obsidian: #f3f5f8;
+    --slate-900: #ffffff;
+    --panel: #eef1f6;
+    --panel-2: #e4e9f0;
+    --line: #dde3ea;
+    --line-soft: #e9edf2;
+    --line-strong: #b9c3cf;
+
+    --text: #0f1620;
+    --muted: #46525f;
+    --dim: #5d6873;
+
+    --green: #047857;
+    --amber: #b45309;
+    --cyan: #0e7490;
+    --rose: #be123c;
+
+    --grid-dot: rgba(4, 120, 87, 0.16);
+    --grid-line: rgba(15, 22, 32, 0.07);
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --obsidian: #f3f5f8;
+  --slate-900: #ffffff;
+  --panel: #eef1f6;
+  --panel-2: #e4e9f0;
+  --line: #dde3ea;
+  --line-soft: #e9edf2;
+  --line-strong: #b9c3cf;
+
+  --text: #0f1620;
+  --muted: #46525f;
+  --dim: #5d6873;
+
+  --green: #047857;
+  --amber: #b45309;
+  --cyan: #0e7490;
+  --rose: #be123c;
+
+  --grid-dot: rgba(4, 120, 87, 0.16);
+  --grid-line: rgba(15, 22, 32, 0.07);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  /*
+   * The page ground lives on <html>, not <body>. When the root has no
+   * background, body's background propagates to the canvas and body itself
+   * is treated as having none — and in Chromium that propagated value lags
+   * a frame behind when the custom property feeding it changes, so a view
+   * switch paints the previous theme's ground. Owning it here avoids the
+   * propagation entirely.
+   */
+  background-color: var(--obsidian);
+  background-image:
+    radial-gradient(var(--grid-dot) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px, 96px 96px, 96px 96px;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+svg {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* ===========================================================================
+   Shared atoms — the small design system every section draws from
+   =========================================================================== */
+
+.wrap {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.card {
+  background: var(--slate-900);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.chip {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  padding: 0.2rem 0.5rem;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--obsidian);
+  color: var(--muted);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  max-width: 100%;
+  gap: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.6rem;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.1em;
+  margin-bottom: 0.35rem;
+}
+
+.specLabel {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  letter-spacing: 0.08em;
+  color: var(--dim);
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  font-weight: 500;
+  padding: 0.5rem 0.8rem;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  transition: background 150ms var(--ease), color 150ms var(--ease),
+    border-color 150ms var(--ease), transform 120ms var(--ease);
+}
+
+.btn:hover {
+  border-color: var(--line-strong);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btnAccent {
+  background: color-mix(in srgb, var(--green) 10%, transparent);
+  border-color: color-mix(in srgb, var(--green) 45%, transparent);
+  color: var(--green);
+}
+
+.btnAccent:hover {
+  background: var(--green);
+  color: var(--obsidian);
+}
+
+.btnSolid {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--obsidian);
+  font-weight: 700;
+}
+
+.btnSolid:hover {
+  filter: brightness(1.12);
+}
+
+/* Section heads share one rhythm across the page. */
+.secHead {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: var(--s-5);
+  margin-bottom: var(--s-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.secTitle {
+  font-size: var(--t-xl);
+}
+
+/* ===========================================================================
+   Accessibility
+   =========================================================================== */
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -200%;
+  left: var(--s-4);
+  z-index: 100;
+  padding: var(--s-3) var(--s-4);
+  background: var(--green);
+  color: var(--obsidian);
+  font-weight: 700;
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: var(--s-3);
+}
+
+::selection {
+  background: var(--green);
+  color: var(--obsidian);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

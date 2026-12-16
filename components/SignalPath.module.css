@@ -1,0 +1,234 @@
+.card {
+  padding: var(--s-5);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-bottom: 0.9rem;
+  margin-bottom: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  flex: none;
+}
+
+.seg {
+  display: inline-flex;
+  background: var(--obsidian);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 3px;
+  flex: none;
+}
+
+.seg button {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  color: var(--dim);
+  transition: background 150ms var(--ease), color 150ms var(--ease);
+}
+
+.seg button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--green) 18%, transparent);
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* --- Nodes -------------------------------------------------------------- */
+
+.nodes {
+  display: grid;
+}
+
+.node {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  width: 100%;
+  text-align: left;
+  padding: 0.8rem;
+  border-radius: 11px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  transition: border-color 180ms var(--ease), opacity 250ms var(--ease),
+    transform 150ms var(--ease);
+}
+
+.node:hover {
+  transform: translateX(2px);
+}
+
+.node[data-accent="green"] {
+  border-color: color-mix(in srgb, var(--green) 45%, transparent);
+}
+
+.node[data-accent="amber"] {
+  border-color: color-mix(in srgb, var(--amber) 40%, transparent);
+}
+
+.node[data-accent="cyan"] {
+  border-color: color-mix(in srgb, var(--cyan) 40%, transparent);
+}
+
+.node[data-dim="true"] {
+  opacity: 0.4;
+}
+
+.nodeLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.nodeIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.nodeIcon[data-accent="green"] {
+  background: color-mix(in srgb, var(--green) 12%, transparent);
+  color: var(--green);
+}
+
+.nodeIcon[data-accent="amber"] {
+  background: color-mix(in srgb, var(--amber) 12%, transparent);
+  color: var(--amber);
+}
+
+.nodeIcon[data-accent="cyan"] {
+  background: color-mix(in srgb, var(--cyan) 12%, transparent);
+  color: var(--cyan);
+}
+
+.nodeText {
+  display: grid;
+  min-width: 0;
+}
+
+.nodeTitle {
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  font-weight: 700;
+}
+
+.nodeSub {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--dim);
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xs);
+  padding: 0.12rem 0.4rem;
+  border-radius: 5px;
+  white-space: nowrap;
+  flex: none;
+}
+
+.tag[data-accent="green"] {
+  background: color-mix(in srgb, var(--green) 12%, transparent);
+  color: var(--green);
+}
+
+.tag[data-accent="amber"] {
+  background: color-mix(in srgb, var(--amber) 12%, transparent);
+  color: var(--amber);
+}
+
+.tag[data-accent="cyan"] {
+  background: color-mix(in srgb, var(--cyan) 12%, transparent);
+  color: var(--cyan);
+}
+
+/* The dashed run between stages, coloured by what it carries. */
+.bus {
+  height: 16px;
+  display: grid;
+  place-items: center;
+}
+
+.bus i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-left: 2px dashed color-mix(in srgb, var(--green) 50%, transparent);
+}
+
+.bus[data-accent="amber"] i {
+  border-color: color-mix(in srgb, var(--amber) 50%, transparent);
+}
+
+.bus[data-accent="cyan"] i {
+  border-color: color-mix(in srgb, var(--cyan) 50%, transparent);
+}
+
+/* --- Readout ------------------------------------------------------------ */
+
+.readout {
+  margin-top: var(--s-4);
+  padding: 0.75rem;
+  border-radius: 11px;
+  background: var(--obsidian);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+}
+
+.readoutTop {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  color: var(--dim);
+  margin-bottom: 0.3rem;
+}
+
+.readoutMode {
+  color: var(--green);
+}
+
+.readoutBody {
+  color: var(--text);
+  line-height: 1.55;
+  min-height: 3.2em;
+  transition: color 300ms var(--ease);
+}
+
+.readoutBody[data-accent="green"] {
+  color: var(--green);
+}
+
+.readoutBody[data-accent="amber"] {
+  color: var(--amber);
+}
+
+.readoutBody[data-accent="cyan"] {
+  color: var(--cyan);
+}

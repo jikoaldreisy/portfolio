@@ -1,0 +1,178 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--obsidian) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  height: 60px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--green) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--green) 40%, transparent);
+  color: var(--green);
+}
+
+.name {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 1.02rem;
+}
+
+.nameAccent {
+  color: var(--green);
+}
+
+/* --- Telemetry ---------------------------------------------------------- */
+
+.telemetry {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--dim);
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.telemetry b {
+  font-weight: 500;
+}
+
+.tGreen {
+  color: var(--green);
+}
+
+.tCyan {
+  color: var(--cyan);
+}
+
+.sep {
+  color: var(--line-strong);
+}
+
+.live {
+  position: relative;
+  display: inline-flex;
+  width: 7px;
+  height: 7px;
+  flex: none;
+}
+
+.live i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+.live i:first-child {
+  animation: ping 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+  opacity: 0.75;
+}
+
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* --- Nav ---------------------------------------------------------------- */
+
+.nav {
+  display: flex;
+  gap: 1.1rem;
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  letter-spacing: 0.05em;
+}
+
+.nav a {
+  color: var(--dim);
+  padding: 0.2rem 0;
+  border-bottom: 2px solid transparent;
+  transition: color 150ms var(--ease), border-color 150ms var(--ease);
+}
+
+.nav a:hover {
+  color: var(--green);
+}
+
+.nav a[aria-current="true"] {
+  color: var(--text);
+  border-bottom-color: var(--green);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.menuBtn {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .telemetry {
+    display: none;
+  }
+}
+
+@media (max-width: 880px) {
+  .nav {
+    display: none;
+  }
+
+  .nav[data-open="true"] {
+    display: grid;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 60px;
+    background: var(--slate-900);
+    border-bottom: 1px solid var(--line);
+    padding: var(--s-3) var(--gutter);
+    gap: var(--s-1);
+  }
+
+  .nav[data-open="true"] a {
+    padding: 0.5rem 0;
+    border-bottom: none;
+  }
+
+  .menuBtn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 520px) {
+  .cvLabel {
+    display: none;
+  }
+}
